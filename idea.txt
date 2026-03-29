@@ -1,0 +1,58 @@
+I would like to build a generator for ephemeris images that would be suitable
+for wall hanging. The inspiration for this project is the Stargazer's Almanac
+poster, which is released each year for a couple of Northern Hemisphere
+latitudes and a Southern Hemisphere version. I would like to copy the style of
+these posters, at least initially (we may want to iterate from there to create
+something more abstract or in different colour themes).
+
+Additionally, I'm using this project as a way to better understand agentic
+development. Please proactively suggest improvements that I could be making in
+my workflow. If aspects of the project are unclear, please ask questions to
+clarify.
+
+I started this project a few years ago (see `generator.py`) but was too busy
+to make much progress at the time. Please read through my initial work to
+understand my approach and coding style, but I would like to start fresh for
+this new version.
+
+Some core principles I would like to follow:
+ * Use the most recent stable version of Python, and make use of any fun new
+   features, like type annotations and type checking, structural pattern
+   matching, etc. I'd like to use modern Python tooling as much as possible,
+   e.g. uv, ruff, etc.
+ * When I started this project initially, I was using PyEphem as my ephemeris
+   library, however I see that there are a number of alternatives these days.
+   I would like help choosing. The option we choose should support all the
+   calculations I need, and be something that you're comfortable working with.
+ * Previously I was only targeting SVG output, but this time I'd like to
+   separate rendering from the astronomical calculations. We only need to
+   support SVG output for now, but it should be possible to plug in other
+   rendering systems later. I don't mind which SVG library we use; again I
+   would like help discussing the available options and choosing the best one
+   for my needs.
+ * The astronomical calculations I'd like to be able to support are:
+    * Sunrise, sunset, and civil, nautical and astronomical twilights
+    * Rise, set and transit times for the planets (Mercury, Venus, Mars,
+      Jupiter, Saturn, Uranus and Neptune), and greatest elongation and greatest
+      illuminated extent (where applicable).
+    * Transit times for other objects that may help with navigation, like
+      constellation centroids.
+    * Moonphase, rise and set times.
+    * Key meteor showers whose radiant is visible at the specified latitude.
+    * Other notable astronomical events, like solar and lunar eclipses, lunar
+      apsides, solstices, equinoxes, etc. I'm open to suggestions.
+    * Support for local daylight saving time if desired. Lines/curves should
+      be rendered with appropriate discontinuities and line effects around
+      these changes.
+ * Support for horizontal or vertical display, and flexible date ranges to
+   allow for a year (or other span of time) to be broken up into diptych or
+   triptych arrangements for wall hanging and framing. For example, a user
+   located in Sydney, Australia, may want to render ADST October 2025 to April
+   2026 in one block, AEST April 2026 to October 2026 in a second block, and the
+   following ADST period in a third block, allowing for images to be cycled
+   between frames over time.
+ * Labels and symbols should be aligned with the lines they annotate in the
+   rendered images, but should not overlap the lines or each other. This may
+   require some careful layout algorithms to ensure everything is well-spaced
+   and legible.
+ * Unit tests should be implemented where reasonable, to prevent regressions.

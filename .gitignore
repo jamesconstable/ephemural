@@ -1,3 +1,23 @@
 example.jpg
 drawing.svg
+output.svg
 output
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+
+# uv
+uv.lock
+
+# Skyfield data files
+*.bsp
+
+# IDE
+.idea/
+.vscode/
+*.swp
