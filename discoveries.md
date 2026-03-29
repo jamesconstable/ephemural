@@ -110,3 +110,47 @@ how big the canvas should be. The `compute_extents()` function scans all
 computed event times to find the extremes, then derives the canvas dimensions.
 This is why rendering is a two-pass process: compute → measure → project →
 draw.
+
+## Constellation transits: sidereal extrapolation
+
+The naive approach to computing star transit times — sampling 144 positions per
+day per star for 365 days × 16 stars = ~840,000 Skyfield position calculations
+— was painfully slow (several minutes for a full year).
+
+But fixed stars have a beautiful property: their transit time drifts by exactly
+the sidereal-solar day difference (~3m 55.9s earlier each day). So we only need
+*one* accurate transit calculation per star (via the 144-sample search), then
+extrapolate forward and backward by adding `1 day - 3m55.9s` per step.
+
+This reduced 840,000 Skyfield calls to just 16 × 144 = 2,304 — a ~365x
+speedup. The full-year render with all features (16 stars, 7 planets, moon,
+eclipses, meteors) now completes in ~15 seconds.
+
+## Eclipse detection without built-in support
+
+Skyfield v1.54 doesn't have a built-in eclipse detection API (there's an open
+issue from 2019). Rather than pulling in another library, we implemented
+eclipses by sampling the Sun-Moon angular separation every 6 hours and finding
+local minima:
+
+- Solar eclipse: Sun-Moon separation drops below ~1.5°
+- Lunar eclipse: Sun-Moon separation rises above ~178.5° (Moon near antisolar
+  point)
+
+This is approximate — it detects that an eclipse occurs *somewhere on Earth*,
+not at the observer's location. For a wall poster this is the right level of
+detail. The classification (total/annular/partial and total/partial/penumbral)
+is based on the minimum separation angle, which correlates roughly with eclipse
+type.
+
+## Meteor shower visibility is latitude-dependent
+
+A shower's radiant must be above the horizon for meteors to be visible. The
+Perseids (declination +58°) are spectacular from the Northern Hemisphere but
+barely visible from Sydney at -33.87° — the radiant barely clears the horizon.
+Meanwhile, the Alpha Centaurids (declination -59°) are a Southern Hemisphere
+exclusive.
+
+We check visibility by computing the radiant's altitude at local midnight on
+the peak date. If it's above 10°, the shower is included. This naturally
+filters the dataset to showers actually visible from the observer's latitude.
