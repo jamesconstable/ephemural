@@ -17,15 +17,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from ephemewall.layout.constants import (
+from ephemural.layout.constants import (
     MARGIN_BOTTOM,
     MARGIN_LEFT,
     MARGIN_TOP,
     POINTS_PER_DAY,
     POINTS_PER_HOUR,
 )
-from ephemewall.layout.panels import PanelLayout, compute_panel_layouts, compute_total_width
-from ephemewall.types import (
+from ephemural.layout.panels import PanelLayout, compute_panel_layouts, compute_total_width
+from ephemural.types import (
     EphemerisData,
     Orientation,
     TimePoint,

@@ -1,5 +1,5 @@
 [project]
-name = "ephemewall"
+name = "ephemural"
 version = "0.1.0"
 description = "Ephemeris wall poster generator"
 readme = "README.md"
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ephemewall = "ephemewall.cli:main"
+ephemural = "ephemural.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.2,<0.12.0"]

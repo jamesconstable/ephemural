@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ephemewall.types import DateRange, Orientation, OutputFormat
+from ephemural.types import DateRange, Orientation, OutputFormat
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,7 @@ class PosterConfig:
     panels: list[PanelSpec]
     orientation: Orientation = Orientation.HORIZONTAL
     output_format: OutputFormat = OutputFormat.SVG
-    output_path: Path = field(default_factory=lambda: Path("ephemewall.svg"))
+    output_path: Path = field(default_factory=lambda: Path("ephemural.svg"))
     dpi: int = 300  # Only relevant for PNG
 
     # Feature toggles

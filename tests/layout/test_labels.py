@@ -7,11 +7,11 @@ from zoneinfo import ZoneInfo
 
 import cairo
 
-from ephemewall.layout.constants import MARGIN_LEFT, POINTS_PER_DAY
-from ephemewall.layout.labels import LabelPlacer, PlacedLabel, _BoundingBox
-from ephemewall.layout.panels import PanelLayout
-from ephemewall.layout.projection import CanvasExtents, Projection
-from ephemewall.types import CurveSegment, DateRange, TimePoint
+from ephemural.layout.constants import MARGIN_LEFT, POINTS_PER_DAY
+from ephemural.layout.labels import LabelPlacer, PlacedLabel, _BoundingBox
+from ephemural.layout.panels import PanelLayout
+from ephemural.layout.projection import CanvasExtents, Projection
+from ephemural.types import CurveSegment, DateRange, TimePoint
 
 
 def _make_extents() -> CanvasExtents:

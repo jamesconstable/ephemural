@@ -12,7 +12,7 @@ from skyfield.api import Loader
 from skyfield.jpllib import SpiceKernel
 from skyfield.timelib import Timescale
 
-_DATA_DIR = Path.home() / ".cache" / "ephemewall"
+_DATA_DIR = Path.home() / ".cache" / "ephemural"
 _LOADER = Loader(str(_DATA_DIR))
 
 # DE421 is a lightweight (~17 MB) ephemeris covering 1900–2050.

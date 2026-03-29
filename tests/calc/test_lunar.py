@@ -7,11 +7,11 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.calc.loader import get_ephemeris
-from ephemewall.calc.lunar import compute_lunar_apsides, compute_moon_curves, compute_moon_phases
-from ephemewall.calc.observer import make_observer
-from ephemewall.config import Location
-from ephemewall.types import MoonPhase
+from ephemural.calc.loader import get_ephemeris
+from ephemural.calc.lunar import compute_lunar_apsides, compute_moon_curves, compute_moon_phases
+from ephemural.calc.observer import make_observer
+from ephemural.config import Location
+from ephemural.types import MoonPhase
 
 
 @pytest.fixture

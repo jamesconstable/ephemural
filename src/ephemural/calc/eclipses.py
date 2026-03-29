@@ -19,8 +19,8 @@ from zoneinfo import ZoneInfo
 
 from skyfield.jpllib import SpiceKernel
 
-from ephemewall.calc.loader import get_timescale
-from ephemewall.types import DiscreteEvent, EclipseType, TimePoint
+from ephemural.calc.loader import get_timescale
+from ephemural.types import DiscreteEvent, EclipseType, TimePoint
 
 # Angular thresholds in degrees
 _SOLAR_ECLIPSE_THRESHOLD = 1.5  # Sun-Moon separation for solar eclipse

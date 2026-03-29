@@ -7,14 +7,14 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.layout.constants import MARGIN_LEFT, POINTS_PER_DAY
-from ephemewall.layout.panels import PanelLayout
-from ephemewall.layout.projection import (
+from ephemural.layout.constants import MARGIN_LEFT, POINTS_PER_DAY
+from ephemural.layout.panels import PanelLayout
+from ephemural.layout.projection import (
     CanvasExtents,
     Projection,
     compute_extents,
 )
-from ephemewall.types import (
+from ephemural.types import (
     CurvePair,
     CurveSegment,
     DateRange,

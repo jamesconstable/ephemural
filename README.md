@@ -1,2 +1,2 @@
-# ephemewall
+# ephemural
 Ephemeris wall poster generator

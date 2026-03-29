@@ -7,10 +7,10 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.calc.loader import get_ephemeris
-from ephemewall.calc.meteors import compute_visible_showers, load_meteor_showers
-from ephemewall.calc.observer import make_observer
-from ephemewall.config import Location
+from ephemural.calc.loader import get_ephemeris
+from ephemural.calc.meteors import compute_visible_showers, load_meteor_showers
+from ephemural.calc.observer import make_observer
+from ephemural.config import Location
 
 
 @pytest.fixture

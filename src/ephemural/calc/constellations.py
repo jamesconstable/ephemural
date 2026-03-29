@@ -22,9 +22,9 @@ from skyfield.api import Star
 from skyfield.jpllib import SpiceKernel
 from skyfield.toposlib import GeographicPosition
 
-from ephemewall.calc.dst import find_dst_transitions, split_at_dst
-from ephemewall.calc.loader import get_timescale
-from ephemewall.types import CurveSegment, TimePoint
+from ephemural.calc.dst import find_dst_transitions, split_at_dst
+from ephemural.calc.loader import get_timescale
+from ephemural.types import CurveSegment, TimePoint
 
 # A sidereal day is ~23h 56m 4.1s.  Stars transit ~3m 55.9s earlier each
 # solar day.
@@ -42,7 +42,7 @@ class CelestialTarget:
 
 def load_targets() -> list[CelestialTarget]:
     """Load constellation/star catalogue from package data."""
-    data_file = files("ephemewall.data").joinpath("constellations.json")
+    data_file = files("ephemural.data").joinpath("constellations.json")
     raw = json.loads(data_file.read_text(encoding="utf-8"))
     return [CelestialTarget(**entry) for entry in raw]
 

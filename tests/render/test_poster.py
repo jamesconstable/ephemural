@@ -6,10 +6,10 @@ from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ephemewall.calc.engine import compute
-from ephemewall.config import Location, PanelSpec, PosterConfig
-from ephemewall.render.poster import render
-from ephemewall.types import DateRange, OutputFormat
+from ephemural.calc.engine import compute
+from ephemural.config import Location, PanelSpec, PosterConfig
+from ephemural.render.poster import render
+from ephemural.types import DateRange, OutputFormat
 
 
 class TestEndToEnd:

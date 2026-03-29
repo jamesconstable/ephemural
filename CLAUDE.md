@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Ephemewall generates ephemeris wall posters — large format images showing astronomical events across a date range for a given location. Inspired by the Stargazer's Almanac poster series. The legacy `generator.py` in the repo root is an old prototype for reference only; all active code is under `src/ephemewall/`.
+Ephemural generates ephemeris wall posters — large format images showing astronomical events across a date range for a given location. Inspired by the Stargazer's Almanac poster series. The legacy `generator.py` in the repo root is an old prototype for reference only; all active code is under `src/ephemural/`.
 
 ## Tooling
 
@@ -23,7 +23,7 @@ uv run ruff check src/ tests/   # Lint
 uv run ruff format src/ tests/  # Format
 uv run pytest              # Run all tests
 uv run pytest -k "name"   # Run a single test by name
-uv run python -m ephemewall output.svg --lat -33.87 --lon 151.21 --start 2025-01-01 --end 2025-12-31 --tz Australia/Sydney
+uv run python -m ephemural output.svg --lat -33.87 --lon 151.21 --start 2025-01-01 --end 2025-12-31 --tz Australia/Sydney
 ```
 
 ## Architecture

@@ -10,9 +10,9 @@ import math
 
 import cairo
 
-from ephemewall.layout.projection import MARGIN_BOTTOM, Projection
-from ephemewall.render.theme import Colour
-from ephemewall.types import DiscreteEvent, MoonPhase, PhaseMarker
+from ephemural.layout.projection import MARGIN_BOTTOM, Projection
+from ephemural.render.theme import Colour
+from ephemural.types import DiscreteEvent, MoonPhase, PhaseMarker
 
 # Event types that should be rendered as date-axis annotations
 _DATE_ANNOTATION_TYPES = frozenset(

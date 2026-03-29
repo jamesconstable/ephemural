@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
-from ephemewall.types import CurveSegment, DSTTransition, TimePoint
+from ephemural.types import CurveSegment, DSTTransition, TimePoint
 
 
 def find_dst_transitions(

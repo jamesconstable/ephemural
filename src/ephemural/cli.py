@@ -1,4 +1,4 @@
-"""Command-line interface for ephemewall."""
+"""Command-line interface for ephemural."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ephemewall.config import Location, PanelSpec, PosterConfig
-from ephemewall.types import DateRange, Orientation, OutputFormat
+from ephemural.config import Location, PanelSpec, PosterConfig
+from ephemural.types import DateRange, Orientation, OutputFormat
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Build the CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="ephemewall",
+        prog="ephemural",
         description="Generate ephemeris wall posters.",
     )
 
@@ -88,8 +88,8 @@ def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
     config = _build_config(args)
 
-    from ephemewall.calc.engine import compute
-    from ephemewall.render.poster import render
+    from ephemural.calc.engine import compute
+    from ephemural.render.poster import render
 
     data = compute(config)
     render(config, data)

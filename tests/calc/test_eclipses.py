@@ -7,8 +7,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.calc.eclipses import compute_eclipses
-from ephemewall.calc.loader import get_ephemeris
+from ephemural.calc.eclipses import compute_eclipses
+from ephemural.calc.loader import get_ephemeris
 
 
 @pytest.fixture

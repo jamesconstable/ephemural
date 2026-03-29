@@ -11,13 +11,13 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.calc.loader import get_ephemeris
-from ephemewall.calc.observer import make_observer
-from ephemewall.calc.solar import (
+from ephemural.calc.loader import get_ephemeris
+from ephemural.calc.observer import make_observer
+from ephemural.calc.solar import (
     compute_solstices_equinoxes,
     compute_twilight_bands,
 )
-from ephemewall.config import Location
+from ephemural.config import Location
 
 
 @pytest.fixture

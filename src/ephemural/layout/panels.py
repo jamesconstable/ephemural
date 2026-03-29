@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ephemewall.layout.constants import (
+from ephemural.layout.constants import (
     MARGIN_LEFT,
     MARGIN_RIGHT,
     POINTS_PER_DAY,
 )
-from ephemewall.types import DateRange, PanelData
+from ephemural.types import DateRange, PanelData
 
 # Gap between panels in points
 PANEL_GAP = 15.0

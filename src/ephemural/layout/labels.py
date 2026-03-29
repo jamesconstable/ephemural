@@ -18,8 +18,8 @@ from dataclasses import dataclass
 
 import cairo
 
-from ephemewall.layout.projection import Projection
-from ephemewall.types import CurveSegment
+from ephemural.layout.projection import Projection
+from ephemural.types import CurveSegment
 
 
 @dataclass(frozen=True)

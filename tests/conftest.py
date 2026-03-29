@@ -7,8 +7,8 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.config import Location, PanelSpec, PosterConfig
-from ephemewall.types import DateRange
+from ephemural.config import Location, PanelSpec, PosterConfig
+from ephemural.types import DateRange
 
 
 @pytest.fixture

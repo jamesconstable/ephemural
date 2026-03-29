@@ -6,7 +6,7 @@ from datetime import date
 
 import pytest
 
-from ephemewall.types import DateRange
+from ephemural.types import DateRange
 
 
 class TestDateRange:

@@ -7,16 +7,16 @@ from __future__ import annotations
 
 import cairo
 
-from ephemewall.config import PosterConfig
-from ephemewall.layout.labels import LabelPlacer, draw_placed_labels
-from ephemewall.layout.projection import Projection, compute_extents
-from ephemewall.render.axes import draw_axes
-from ephemewall.render.bands import draw_bands
-from ephemewall.render.curves import draw_curve_segments
-from ephemewall.render.markers import draw_discrete_events, draw_moon_phase_markers
-from ephemewall.render.surfaces import create_surface, finish_surface
-from ephemewall.render.theme import Colour, StrokeStyle, get_theme
-from ephemewall.types import EphemerisData, OutputFormat
+from ephemural.config import PosterConfig
+from ephemural.layout.labels import LabelPlacer, draw_placed_labels
+from ephemural.layout.projection import Projection, compute_extents
+from ephemural.render.axes import draw_axes
+from ephemural.render.bands import draw_bands
+from ephemural.render.curves import draw_curve_segments
+from ephemural.render.markers import draw_discrete_events, draw_moon_phase_markers
+from ephemural.render.surfaces import create_surface, finish_surface
+from ephemural.render.theme import Colour, StrokeStyle, get_theme
+from ephemural.types import EphemerisData, OutputFormat
 
 
 def render(config: PosterConfig, data: EphemerisData) -> None:

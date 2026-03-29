@@ -7,11 +7,11 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ephemewall.calc.loader import get_ephemeris
-from ephemewall.calc.observer import make_observer
-from ephemewall.calc.planets import compute_planet_curves, compute_planet_discrete_events
-from ephemewall.config import Location
-from ephemewall.types import Planet
+from ephemural.calc.loader import get_ephemeris
+from ephemural.calc.observer import make_observer
+from ephemural.calc.planets import compute_planet_curves, compute_planet_discrete_events
+from ephemural.config import Location
+from ephemural.types import Planet
 
 
 @pytest.fixture

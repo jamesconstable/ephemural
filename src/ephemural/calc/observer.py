@@ -5,7 +5,7 @@ from __future__ import annotations
 from skyfield.api import wgs84
 from skyfield.toposlib import GeographicPosition
 
-from ephemewall.config import Location
+from ephemural.config import Location
 
 
 def make_observer(location: Location) -> GeographicPosition:

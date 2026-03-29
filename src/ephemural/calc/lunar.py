@@ -13,9 +13,9 @@ from skyfield import almanac
 from skyfield.jpllib import SpiceKernel
 from skyfield.toposlib import GeographicPosition
 
-from ephemewall.calc.dst import find_dst_transitions, split_at_dst
-from ephemewall.calc.loader import get_timescale
-from ephemewall.types import (
+from ephemural.calc.dst import find_dst_transitions, split_at_dst
+from ephemural.calc.loader import get_timescale
+from ephemural.types import (
     CurveSegment,
     DiscreteEvent,
     MoonPhase,

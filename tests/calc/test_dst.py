@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-from ephemewall.calc.dst import find_dst_transitions, split_at_dst
-from ephemewall.types import TimePoint
+from ephemural.calc.dst import find_dst_transitions, split_at_dst
+from ephemural.types import TimePoint
 
 
 class TestFindDSTTransitions:

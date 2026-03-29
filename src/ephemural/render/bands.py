@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import cairo
 
-from ephemewall.layout.projection import CanvasExtents, Projection
-from ephemewall.render.theme import Colour
-from ephemewall.types import CurvePair, CurveSegment
+from ephemural.layout.projection import CanvasExtents, Projection
+from ephemural.render.theme import Colour
+from ephemural.types import CurvePair, CurveSegment
 
 
 def draw_band(

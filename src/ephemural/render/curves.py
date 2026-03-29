@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import cairo
 
-from ephemewall.layout.projection import Projection
-from ephemewall.render.theme import StrokeStyle
-from ephemewall.types import CurveSegment
+from ephemural.layout.projection import Projection
+from ephemural.render.theme import StrokeStyle
+from ephemural.types import CurveSegment
 
 
 def draw_curve_segments(

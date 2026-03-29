@@ -1,4 +1,4 @@
-"""Shared enums and data structures for the ephemewall package.
+"""Shared enums and data structures for the ephemural package.
 
 These types form the contract between the calculation and rendering layers.
 No Skyfield types appear here — all times are standard library datetime objects.

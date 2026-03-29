@@ -10,7 +10,7 @@ from pathlib import Path
 
 import cairo
 
-from ephemewall.types import OutputFormat
+from ephemural.types import OutputFormat
 
 
 def create_surface(

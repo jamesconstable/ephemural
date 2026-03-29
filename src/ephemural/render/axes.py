@@ -12,14 +12,14 @@ from datetime import date, timedelta
 
 import cairo
 
-from ephemewall.layout.projection import (
+from ephemural.layout.projection import (
     MARGIN_BOTTOM,
     MARGIN_LEFT,
     MARGIN_TOP,
     CanvasExtents,
     Projection,
 )
-from ephemewall.render.theme import Colour, Theme
+from ephemural.render.theme import Colour, Theme
 
 _MONTH_NAMES = [
     "January",

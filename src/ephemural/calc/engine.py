@@ -5,20 +5,20 @@ This is the single entry point for the calculation layer.
 
 from __future__ import annotations
 
-from ephemewall.calc.constellations import compute_constellation_transits
-from ephemewall.calc.eclipses import compute_eclipses
-from ephemewall.calc.loader import get_ephemeris
-from ephemewall.calc.lunar import compute_lunar_apsides, compute_moon_curves, compute_moon_phases
-from ephemewall.calc.meteors import compute_visible_showers
-from ephemewall.calc.observer import make_observer
-from ephemewall.calc.planets import compute_planet_curves, compute_planet_discrete_events
-from ephemewall.calc.solar import (
+from ephemural.calc.constellations import compute_constellation_transits
+from ephemural.calc.eclipses import compute_eclipses
+from ephemural.calc.loader import get_ephemeris
+from ephemural.calc.lunar import compute_lunar_apsides, compute_moon_curves, compute_moon_phases
+from ephemural.calc.meteors import compute_visible_showers
+from ephemural.calc.observer import make_observer
+from ephemural.calc.planets import compute_planet_curves, compute_planet_discrete_events
+from ephemural.calc.solar import (
     compute_solar_curves,
     compute_solstices_equinoxes,
     compute_twilight_bands,
 )
-from ephemewall.config import PanelSpec, PosterConfig
-from ephemewall.types import CurveSegment, EphemerisData, PanelData, Planet
+from ephemural.config import PanelSpec, PosterConfig
+from ephemural.types import CurveSegment, EphemerisData, PanelData, Planet
 
 
 def compute(config: PosterConfig) -> EphemerisData:

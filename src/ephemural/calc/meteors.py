@@ -18,8 +18,8 @@ from skyfield.api import Star
 from skyfield.jpllib import SpiceKernel
 from skyfield.toposlib import GeographicPosition
 
-from ephemewall.calc.loader import get_timescale
-from ephemewall.types import DiscreteEvent, TimePoint
+from ephemural.calc.loader import get_timescale
+from ephemural.types import DiscreteEvent, TimePoint
 
 
 @dataclass(frozen=True)
@@ -41,7 +41,7 @@ class MeteorShower:
 
 def load_meteor_showers() -> list[MeteorShower]:
     """Load meteor shower catalogue from package data."""
-    data_file = files("ephemewall.data").joinpath("meteor_showers.json")
+    data_file = files("ephemural.data").joinpath("meteor_showers.json")
     raw = json.loads(data_file.read_text(encoding="utf-8"))
     return [MeteorShower(**entry) for entry in raw]
 
