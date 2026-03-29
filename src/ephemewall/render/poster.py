@@ -56,10 +56,26 @@ def render(config: PosterConfig, data: EphemerisData) -> None:
         # 1. Twilight bands (background layer)
         draw_bands(ctx, panel.twilight_bands, theme.band_fills, projection, extents)
 
-        # 2. Axes and gridlines (drawn on top of bands, beneath curves)
+        # 2. Constellation transit curves (faint background lines)
+        constellation_style = StrokeStyle(
+            colour=Colour(0.6, 0.6, 0.6, 0.3), width=0.3, dash_pattern=[1.0, 2.0]
+        )
+        for group in panel.constellation_curves:
+            if not group:
+                continue
+            draw_curve_segments(ctx, group, constellation_style, projection)
+            label = group[0].label
+            placer.place_curve_label(
+                label,
+                group,
+                colour=(0.6, 0.6, 0.6, 0.5),
+                font_size=theme.label_font_size - 1,
+            )
+
+        # 3. Axes and gridlines (drawn on top of bands, beneath curves)
         draw_axes(ctx, extents, projection, theme)
 
-        # 3. Planet curves + labels
+        # 4. Planet curves + labels
         for _planet, curve_groups in panel.planet_curves.items():
             for group in curve_groups:
                 if not group:
@@ -74,7 +90,7 @@ def render(config: PosterConfig, data: EphemerisData) -> None:
                 colour_tuple = style.colour.as_tuple()
                 placer.place_curve_label(label, group, colour=colour_tuple)
 
-        # 4. Moon curves + labels
+        # 5. Moon curves + labels
         for group in panel.moon_curves:
             if not group:
                 continue
@@ -87,13 +103,13 @@ def render(config: PosterConfig, data: EphemerisData) -> None:
             colour_tuple = style.colour.as_tuple()
             placer.place_curve_label(label, group, colour=colour_tuple)
 
-        # 5. Moon phase markers
+        # 6. Moon phase markers
         draw_moon_phase_markers(ctx, panel.moon_phases, projection)
 
-        # 6. Discrete events (solstices, oppositions, etc.)
+        # 7. Discrete events (solstices, oppositions, eclipses, meteors, etc.)
         draw_discrete_events(ctx, panel.discrete_events, projection)
 
-    # 7. Draw all placed labels
+    # 8. Draw all placed labels
     draw_placed_labels(ctx, placer.get_all_placed(), font_family=theme.label_font_family)
 
     # Border

@@ -5,8 +5,11 @@ This is the single entry point for the calculation layer.
 
 from __future__ import annotations
 
+from ephemewall.calc.constellations import compute_constellation_transits
+from ephemewall.calc.eclipses import compute_eclipses
 from ephemewall.calc.loader import get_ephemeris
 from ephemewall.calc.lunar import compute_lunar_apsides, compute_moon_curves, compute_moon_phases
+from ephemewall.calc.meteors import compute_visible_showers
 from ephemewall.calc.observer import make_observer
 from ephemewall.calc.planets import compute_planet_curves, compute_planet_discrete_events
 from ephemewall.calc.solar import (
@@ -113,7 +116,39 @@ def _compute_panel(
             )
         )
 
-    # TODO: Phase 4 — eclipses, meteors, constellations
+    # Eclipses
+    if config.include_eclipses:
+        discrete_events.extend(
+            compute_eclipses(
+                ephemeris,
+                dr.start,
+                dr.end,
+                config.timezone,  # type: ignore[arg-type]
+            )
+        )
+
+    # Meteor showers
+    constellation_curves: list[list[CurveSegment]] = []
+    if config.include_meteors:
+        discrete_events.extend(
+            compute_visible_showers(
+                observer,
+                ephemeris,
+                dr.start,
+                dr.end,
+                config.timezone,  # type: ignore[arg-type]
+            )
+        )
+
+    # Constellation transits
+    if config.include_constellations:
+        constellation_curves = compute_constellation_transits(
+            observer,
+            ephemeris,
+            dr.start,
+            dr.end,
+            config.timezone,  # type: ignore[arg-type]
+        )
 
     return PanelData(
         date_range=dr,
@@ -122,5 +157,6 @@ def _compute_panel(
         planet_curves=planet_curves,
         moon_curves=moon_curves,
         moon_phases=moon_phases,
+        constellation_curves=constellation_curves,
         discrete_events=discrete_events,
     )

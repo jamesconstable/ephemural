@@ -178,6 +178,7 @@ class PanelData:
     planet_curves: dict[Planet, list[list[CurveSegment]]] = field(default_factory=dict)
     moon_curves: list[list[CurveSegment]] = field(default_factory=list)
     moon_phases: list[PhaseMarker] = field(default_factory=list)
+    constellation_curves: list[list[CurveSegment]] = field(default_factory=list)
     discrete_events: list[DiscreteEvent] = field(default_factory=list)
     dst_transitions: list[DSTTransition] = field(default_factory=list)
 
