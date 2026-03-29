@@ -1,0 +1,20 @@
+[
+  {"name": "Sirius", "ra_hours": 6.7526, "dec_degrees": -16.7161},
+  {"name": "Canopus", "ra_hours": 6.3992, "dec_degrees": -52.6957},
+  {"name": "Alpha Centauri", "ra_hours": 14.6600, "dec_degrees": -60.8353},
+  {"name": "Arcturus", "ra_hours": 14.2612, "dec_degrees": 19.1822},
+  {"name": "Rigel", "ra_hours": 5.2423, "dec_degrees": -8.2016},
+  {"name": "Procyon", "ra_hours": 7.6553, "dec_degrees": 5.2250},
+  {"name": "Betelgeuse", "ra_hours": 5.9195, "dec_degrees": 7.4071},
+  {"name": "Achernar", "ra_hours": 1.6284, "dec_degrees": -57.2367},
+  {"name": "Acrux", "ra_hours": 12.4433, "dec_degrees": -63.0991},
+  {"name": "Mimosa", "ra_hours": 12.7953, "dec_degrees": -59.6888},
+  {"name": "Gacrux", "ra_hours": 12.5194, "dec_degrees": -57.1132},
+  {"name": "Antares", "ra_hours": 16.4901, "dec_degrees": -26.4320},
+  {"name": "Spica", "ra_hours": 13.4199, "dec_degrees": -11.1613},
+  {"name": "Fomalhaut", "ra_hours": 22.9608, "dec_degrees": -29.6223},
+  {"name": "Aldebaran", "ra_hours": 4.5987, "dec_degrees": 16.5093},
+  {"name": "Altair", "ra_hours": 19.8463, "dec_degrees": 8.8683},
+  {"name": "Vega", "ra_hours": 18.6156, "dec_degrees": 38.7837},
+  {"name": "Pollux", "ra_hours": 7.7553, "dec_degrees": 28.0262}
+]
