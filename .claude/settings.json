@@ -1,0 +1,27 @@
+{
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Stargazing",
+      "Consulting the ephemeris",
+      "Aligning the telescope",
+      "Tracking celestial objects",
+      "Calculating transits",
+      "Charting constellations",
+      "Waiting for first light",
+      "Observing the meridian",
+      "Scanning the ecliptic",
+      "Resolving binary stars",
+      "Adjusting for precession",
+      "Polar aligning",
+      "Collimating the optics",
+      "Hunting for meteors",
+      "Timing the occultation",
+      "Measuring altitude and azimuth",
+      "Checking the seeing conditions",
+      "Slewing to target",
+      "Integrating photons",
+      "Reading the star chart"
+    ]
+  }
+}
