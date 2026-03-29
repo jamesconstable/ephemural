@@ -40,11 +40,13 @@ The shared data contract lives in `types.py` and `config.py` at the package root
 
 ## Implementation Status
 
-Phase 1 (solar bands) is complete. Remaining phases:
-- Phase 2: Planets and moon (`calc/planets.py`, `calc/lunar.py`, `render/curves.py`, `render/markers.py`)
-- Phase 3: Labels and axes (`layout/labels.py`, `render/axes.py`, `render/legend.py`)
-- Phase 4: Discrete events (`calc/eclipses.py`, `calc/meteors.py`, `calc/constellations.py` + static data)
-- Phase 5: Multi-panel and vertical orientation (`layout/panels.py`)
+All five planned phases are complete. Areas for future polish:
+- DST boundary visual treatment (dashed connectors rather than raw steps)
+- Label density and placement refinement
+- Legend (`render/legend.py` — not yet implemented)
+- Vertical orientation visual polish (axis swapping works but labels untested)
+- Print-quality output tuning for large poster formats
+- Colour theme refinement toward the Stargazer's Almanac aesthetic
 
 ## Design Principles
 
