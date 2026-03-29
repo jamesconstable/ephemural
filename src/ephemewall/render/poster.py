@@ -107,7 +107,14 @@ def render(config: PosterConfig, data: EphemerisData) -> None:
         draw_moon_phase_markers(ctx, panel.moon_phases, projection)
 
         # 7. Discrete events (solstices, oppositions, eclipses, meteors, etc.)
-        draw_discrete_events(ctx, panel.discrete_events, projection)
+        draw_discrete_events(
+            ctx,
+            panel.discrete_events,
+            projection,
+            extents.height,
+            font_family=theme.label_font_family,
+            font_size=theme.label_font_size - 1,
+        )
 
     # 8. Draw all placed labels
     draw_placed_labels(ctx, placer.get_all_placed(), font_family=theme.label_font_family)

@@ -31,7 +31,7 @@ from ephemewall.types import (
 
 # Layout constants (in points; 1 pt = 1/72 inch)
 MARGIN_TOP = 40.0
-MARGIN_BOTTOM = 40.0
+MARGIN_BOTTOM = 80.0
 MARGIN_LEFT = 50.0
 MARGIN_RIGHT = 30.0
 
