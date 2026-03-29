@@ -7,18 +7,27 @@ from zoneinfo import ZoneInfo
 
 import cairo
 
+from ephemewall.layout.constants import MARGIN_LEFT, POINTS_PER_DAY
 from ephemewall.layout.labels import LabelPlacer, PlacedLabel, _BoundingBox
+from ephemewall.layout.panels import PanelLayout
 from ephemewall.layout.projection import CanvasExtents, Projection
 from ephemewall.types import CurveSegment, DateRange, TimePoint
 
 
 def _make_extents() -> CanvasExtents:
+    dr = DateRange(start=date(2025, 1, 1), end=date(2025, 12, 31))
+    layout = PanelLayout(
+        index=0,
+        date_range=dr,
+        x_offset=MARGIN_LEFT,
+        width=365 * POINTS_PER_DAY,
+    )
     return CanvasExtents(
         width=800.0,
         height=500.0,
         latest_rise_hours=7.5,
         earliest_set_hours=7.0,
-        date_range=DateRange(start=date(2025, 1, 1), end=date(2025, 12, 31)),
+        panel_layouts=[layout],
     )
 
 

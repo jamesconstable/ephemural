@@ -96,6 +96,23 @@ Venus), opposition doesn't occur — they never appear opposite the Sun. Instead
 Skyfield returns the points of maximum elongation, which needed different
 labelling in the discrete events code.
 
+## Circular imports in layout modules
+
+Adding multi-panel support created a circular import: `projection.py` imported
+from `panels.py` (for `PanelLayout` and layout computation), and `panels.py`
+imported from `projection.py` (for the layout constants `MARGIN_LEFT`,
+`POINTS_PER_DAY`, etc.).
+
+The fix was straightforward — extract the shared constants into a
+`layout/constants.py` module that both can import from. This is a common Python
+pattern, but it's easy to miss when you're adding dependencies between modules
+that previously didn't depend on each other.
+
+**Lesson:** when two modules in the same package start needing each other's
+symbols, extract the shared bits into a third module immediately rather than
+hoping `from __future__ import annotations` will save you (it won't — circular
+imports fail at module load time, not annotation evaluation time).
+
 ## Canvas dimensions are data-dependent
 
 The old `generator.py` computed `earliest-set` and `latest-rise` from the data

@@ -1,7 +1,8 @@
 """Date and time axis rendering.
 
 Draws month/day labels along the date axis and hour labels along the time
-axis, with light gridlines to aid reading.
+axis, with light gridlines to aid reading.  Adapts to multi-panel layouts
+by using the projection's current panel date range.
 """
 
 from __future__ import annotations
@@ -14,7 +15,6 @@ import cairo
 from ephemewall.layout.projection import (
     MARGIN_BOTTOM,
     MARGIN_LEFT,
-    MARGIN_RIGHT,
     MARGIN_TOP,
     CanvasExtents,
     Projection,
@@ -46,7 +46,7 @@ def draw_axes(
     projection: Projection,
     theme: Theme,
 ) -> None:
-    """Draw date and time axes with gridlines."""
+    """Draw date and time axes with gridlines for the current panel."""
     _draw_time_axis(ctx, extents, projection, theme)
     _draw_date_axis(ctx, extents, projection, theme)
 
@@ -59,79 +59,63 @@ def _draw_time_axis(
 ) -> None:
     """Draw hour labels along the left edge and horizontal gridlines.
 
-    The time axis runs from latest-rise (top) down through midnight
-    to earliest-set (bottom).  We label whole hours.
+    Gridlines span only the current panel's x-range.  Hour labels are
+    drawn only for the first panel (panel index 0) to avoid duplicates.
     """
     ctx.select_font_face(
         theme.label_font_family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL
     )
     ctx.set_font_size(theme.label_font_size)
 
-    # Determine the range of hours to label
-    # Top of canvas = latest_rise_hours (e.g. 7.5 = 07:30)
-    # Bottom = extends into PM via midnight
-    # Hours visible: from latest_rise down to 0 (midnight) then up to (24 - earliest_set)
-    # We label AM hours (top portion) and PM hours (bottom portion)
+    layout = projection.panel_layout
+    drawable_left = layout.x_offset
+    drawable_right = layout.x_offset + layout.width
+    is_first_panel = layout.index == 0
 
-    drawable_left = MARGIN_LEFT
-    drawable_right = extents.width - MARGIN_RIGHT
-
-    # AM hours: from the latest rise down to ~0 (midnight-ish)
+    # AM hours
     top_hour = math.ceil(extents.latest_rise_hours)
     for h in range(top_hour, 0, -1):
         y = projection.project_time(float(h))
         if y < MARGIN_TOP or y > extents.height - MARGIN_BOTTOM:
             continue
 
-        # Gridline
         ctx.set_source_rgba(*_GRIDLINE_COLOUR.as_tuple())
         ctx.set_line_width(_GRIDLINE_WIDTH)
         ctx.move_to(drawable_left, y)
         ctx.line_to(drawable_right, y)
         ctx.stroke()
 
-        # Label
-        label = f"{h}:00"
-        text_ext = ctx.text_extents(label)
-        ctx.set_source_rgba(*theme.label_colour.as_tuple())
-        ctx.move_to(
-            MARGIN_LEFT - text_ext.width - 6,
-            y + text_ext.height / 2,
-        )
-        ctx.show_text(label)
+        if is_first_panel:
+            label = f"{h}:00"
+            text_ext = ctx.text_extents(label)
+            ctx.set_source_rgba(*theme.label_colour.as_tuple())
+            ctx.move_to(MARGIN_LEFT - text_ext.width - 6, y + text_ext.height / 2)
+            ctx.show_text(label)
 
-    # PM hours: these map via the PM projection (offset through midnight)
-    # A PM hour h maps to y-offset = latest_rise + (24 - h)
-    # We need hours from ~12 up to (24 - earliest_set)
+    # PM hours
     bottom_pm_hour = math.floor(24.0 - extents.earliest_set_hours)
     for h in range(23, bottom_pm_hour - 1, -1):
-        # y offset for PM hour h = latest_rise + (24 - h)
         time_offset = extents.latest_rise_hours + (24.0 - float(h))
-        y = time_offset * 25.0 + MARGIN_TOP  # POINTS_PER_HOUR = 25.0
+        y = time_offset * 25.0 + MARGIN_TOP
 
         if y < MARGIN_TOP or y > extents.height - MARGIN_BOTTOM:
             continue
 
-        # Gridline
         ctx.set_source_rgba(*_GRIDLINE_COLOUR.as_tuple())
         ctx.set_line_width(_GRIDLINE_WIDTH)
         ctx.move_to(drawable_left, y)
         ctx.line_to(drawable_right, y)
         ctx.stroke()
 
-        # Label
-        label = f"{h}:00"
-        text_ext = ctx.text_extents(label)
-        ctx.set_source_rgba(*theme.label_colour.as_tuple())
-        ctx.move_to(
-            MARGIN_LEFT - text_ext.width - 6,
-            y + text_ext.height / 2,
-        )
-        ctx.show_text(label)
+        if is_first_panel:
+            label = f"{h}:00"
+            text_ext = ctx.text_extents(label)
+            ctx.set_source_rgba(*theme.label_colour.as_tuple())
+            ctx.move_to(MARGIN_LEFT - text_ext.width - 6, y + text_ext.height / 2)
+            ctx.show_text(label)
 
-    # Midnight label
-    midnight_offset = extents.latest_rise_hours
-    midnight_y = midnight_offset * 25.0 + MARGIN_TOP
+    # Midnight line
+    midnight_y = extents.latest_rise_hours * 25.0 + MARGIN_TOP
     if MARGIN_TOP < midnight_y < extents.height - MARGIN_BOTTOM:
         ctx.set_source_rgba(*_GRIDLINE_COLOUR.as_tuple())
         ctx.set_line_width(_GRIDLINE_WIDTH * 2)
@@ -139,14 +123,12 @@ def _draw_time_axis(
         ctx.line_to(drawable_right, midnight_y)
         ctx.stroke()
 
-        label = "0:00"
-        text_ext = ctx.text_extents(label)
-        ctx.set_source_rgba(*theme.label_colour.as_tuple())
-        ctx.move_to(
-            MARGIN_LEFT - text_ext.width - 6,
-            midnight_y + text_ext.height / 2,
-        )
-        ctx.show_text(label)
+        if is_first_panel:
+            label = "0:00"
+            text_ext = ctx.text_extents(label)
+            ctx.set_source_rgba(*theme.label_colour.as_tuple())
+            ctx.move_to(MARGIN_LEFT - text_ext.width - 6, midnight_y + text_ext.height / 2)
+            ctx.show_text(label)
 
 
 def _draw_date_axis(
@@ -160,7 +142,8 @@ def _draw_date_axis(
         theme.label_font_family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL
     )
 
-    dr = extents.date_range
+    layout = projection.panel_layout
+    dr = layout.date_range
     drawable_top = MARGIN_TOP
     drawable_bottom = extents.height - MARGIN_BOTTOM
 
@@ -168,9 +151,9 @@ def _draw_date_axis(
     ctx.set_font_size(theme.label_font_size + 1)
     current = date(dr.start.year, dr.start.month, 1)
     while current <= dr.end:
-        x = projection.project_date(current)
+        x = projection.project_date(max(current, dr.start))
 
-        # Vertical gridline at month start
+        # Vertical gridline at month start (skip if it's the panel's first date)
         if current > dr.start:
             ctx.set_source_rgba(*_GRIDLINE_COLOUR.as_tuple())
             ctx.set_line_width(_GRIDLINE_WIDTH * 2)
@@ -178,37 +161,34 @@ def _draw_date_axis(
             ctx.line_to(x, drawable_bottom)
             ctx.stroke()
 
-        # Month name centred in the month's span
+        # Month name centred in the visible month span
         if current.month == 12:
             next_month = date(current.year + 1, 1, 1)
         else:
             next_month = date(current.year, current.month + 1, 1)
-        month_end = min(next_month - timedelta(days=1), dr.end)
-        x_end = projection.project_date(month_end)
-        x_centre = (x + x_end) / 2
+
+        visible_start = max(current, dr.start)
+        visible_end = min(next_month - timedelta(days=1), dr.end)
+        x_start = projection.project_date(visible_start)
+        x_end = projection.project_date(visible_end)
+        x_centre = (x_start + x_end) / 2
 
         month_name = _MONTH_NAMES[current.month - 1]
         text_ext = ctx.text_extents(month_name)
 
-        # Draw above the chart
         ctx.set_source_rgba(*theme.label_colour.as_tuple())
         ctx.move_to(x_centre - text_ext.width / 2, MARGIN_TOP - 8)
         ctx.show_text(month_name)
 
-        # Advance to next month
         current = next_month
 
-    # Day ticks — small ticks every 7 days, tiny ones every day
+    # Day ticks
     ctx.set_font_size(theme.label_font_size - 1)
     current = dr.start
     while current <= dr.end:
         x = projection.project_date(current)
 
-        if current.day == 1:
-            # Already drawn as month boundary
-            pass
-        elif current.day % 7 == 1:
-            # Weekly tick
+        if current.day != 1 and current.day % 7 == 1:
             ctx.set_source_rgba(*_GRIDLINE_COLOUR.as_tuple())
             ctx.set_line_width(_GRIDLINE_WIDTH)
             ctx.move_to(x, drawable_top)

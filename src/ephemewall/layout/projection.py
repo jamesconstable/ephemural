@@ -8,9 +8,8 @@ Follows the Stargazer's Almanac convention:
   - PM events (hour >= 12) are shifted +1 day on the x-axis, so that evening events
     on day N align horizontally with morning events on day N+1.
 
-This layout means each column of the poster represents a single night: the top
-is the next morning's dawn, the bottom is the previous evening's dusk, and
-midnight is somewhere in the middle.
+Multi-panel support: when multiple panels are provided, each panel occupies its
+own horizontal region on the canvas with a gap between them.
 """
 
 from __future__ import annotations
@@ -18,26 +17,31 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
+from ephemewall.layout.constants import (
+    MARGIN_BOTTOM,
+    MARGIN_LEFT,
+    MARGIN_TOP,
+    POINTS_PER_DAY,
+    POINTS_PER_HOUR,
+)
+from ephemewall.layout.panels import PanelLayout, compute_panel_layouts, compute_total_width
 from ephemewall.types import (
-    DateRange,
     EphemerisData,
     Orientation,
     TimePoint,
 )
 
-# ---------------------------------------------------------------------------
-# Canvas extents — computed from the data
-# ---------------------------------------------------------------------------
-
-# Layout constants (in points; 1 pt = 1/72 inch)
-MARGIN_TOP = 40.0
-MARGIN_BOTTOM = 80.0
-MARGIN_LEFT = 50.0
-MARGIN_RIGHT = 30.0
-
-# Scale factors
-POINTS_PER_DAY = 2.0  # Horizontal spacing per calendar day
-POINTS_PER_HOUR = 25.0  # Vertical spacing per hour of the day
+# Re-export constants for backward compatibility with existing imports
+__all__ = [
+    "MARGIN_BOTTOM",
+    "MARGIN_LEFT",
+    "MARGIN_TOP",
+    "POINTS_PER_DAY",
+    "POINTS_PER_HOUR",
+    "CanvasExtents",
+    "Projection",
+    "compute_extents",
+]
 
 
 @dataclass(frozen=True)
@@ -48,27 +52,28 @@ class CanvasExtents:
     height: float  # Total canvas height in points
     latest_rise_hours: float  # Latest AM event time (hours since midnight)
     earliest_set_hours: float  # Earliest PM event expressed as hours *before* midnight
-    date_range: DateRange
+    panel_layouts: list[PanelLayout]
 
 
-def compute_extents(data: EphemerisData) -> CanvasExtents:
+def compute_extents(
+    data: EphemerisData,
+    panel_labels: list[str] | None = None,
+) -> CanvasExtents:
     """Derive canvas dimensions by scanning all event times in the data.
 
     Finds the latest AM event time (latest sunrise) and the earliest PM event
     time (earliest sunset) to determine the vertical extent of the canvas.
     """
-    latest_rise = 0.0  # Latest AM time (hours since midnight), larger = later
-    earliest_set_before_midnight = 0.0  # Hours before midnight of earliest PM event
+    latest_rise = 0.0
+    earliest_set_before_midnight = 0.0
 
     for panel in data.panels:
         for band in panel.twilight_bands:
-            # Lower curves are AM (dawn) events
             for seg in band.lower:
                 for pt in seg.points:
                     h = _hours_since_midnight(pt)
                     if h <= 12.0:  # noqa: PLR2004
                         latest_rise = max(latest_rise, h)
-            # Upper curves are PM (dusk) events
             for seg in band.upper:
                 for pt in seg.points:
                     h = _hours_since_midnight(pt)
@@ -78,28 +83,22 @@ def compute_extents(data: EphemerisData) -> CanvasExtents:
                             earliest_set_before_midnight, hours_before_midnight
                         )
 
-    # Add padding
     latest_rise += 0.5
     earliest_set_before_midnight += 0.5
-
-    # The total time span covers from the latest rise down through midnight
-    # to the earliest set
     total_hours = latest_rise + earliest_set_before_midnight
-
-    # Compute total date span across all panels
-    all_start = min(p.date_range.start for p in data.panels)
-    all_end = max(p.date_range.end for p in data.panels)
-    total_days = (all_end - all_start).days + 1
-
-    width = total_days * POINTS_PER_DAY + MARGIN_LEFT + MARGIN_RIGHT
     height = total_hours * POINTS_PER_HOUR + MARGIN_TOP + MARGIN_BOTTOM
+
+    # Compute panel layouts
+    labels = panel_labels or [""] * len(data.panels)
+    layouts = compute_panel_layouts(data.panels, labels)
+    width = compute_total_width(layouts)
 
     return CanvasExtents(
         width=width,
         height=height,
         latest_rise_hours=latest_rise,
         earliest_set_hours=earliest_set_before_midnight,
-        date_range=DateRange(start=all_start, end=all_end),
+        panel_layouts=layouts,
     )
 
 
@@ -116,17 +115,29 @@ class Projection:
       - y increases downward through midnight toward the previous evening
       - PM events (hour >= 12) are shifted +1 day on the x-axis
 
-    This means each vertical column represents one night: top is the
-    next morning's dawn, bottom is the previous evening's dusk.
+    For multi-panel layouts, the projection uses the panel layout to determine
+    the correct x-offset for each date.
     """
 
     def __init__(
         self,
         extents: CanvasExtents,
         orientation: Orientation = Orientation.HORIZONTAL,
+        panel_index: int = 0,
     ) -> None:
         self._extents = extents
         self._orientation = orientation
+        self._panel_index = panel_index
+        self._layout = extents.panel_layouts[panel_index] if extents.panel_layouts else None
+
+    def for_panel(self, panel_index: int) -> Projection:
+        """Return a new Projection bound to a specific panel."""
+        return Projection(self._extents, self._orientation, panel_index)
+
+    @property
+    def panel_layout(self) -> PanelLayout | None:
+        """The current panel's layout, or None."""
+        return self._layout
 
     def project(self, point: TimePoint) -> tuple[float, float]:
         """Map a TimePoint to (x, y) canvas coordinates in points."""
@@ -134,17 +145,13 @@ class Projection:
         h = _hours_since_midnight(point)
 
         if h >= 12.0:  # noqa: PLR2004
-            # PM event: shift one day right on x-axis
-            # y offset = latest_rise + (24 - h) = distance from top through midnight
-            day_offset = (d - self._extents.date_range.start).days + 1
+            day_offset = (d - self._layout.date_range.start).days + 1
             time_offset = self._extents.latest_rise_hours + (24.0 - h)
         else:
-            # AM event: no x shift
-            # y offset = latest_rise - h = distance from top
-            day_offset = (d - self._extents.date_range.start).days
+            day_offset = (d - self._layout.date_range.start).days
             time_offset = self._extents.latest_rise_hours - h
 
-        x = day_offset * POINTS_PER_DAY + MARGIN_LEFT
+        x = day_offset * POINTS_PER_DAY + self._layout.x_offset
         y = time_offset * POINTS_PER_HOUR + MARGIN_TOP
 
         match self._orientation:
@@ -155,8 +162,8 @@ class Projection:
 
     def project_date(self, d: date) -> float:
         """Map a date to its position on the date axis (points)."""
-        day_offset = (d - self._extents.date_range.start).days
-        return day_offset * POINTS_PER_DAY + MARGIN_LEFT
+        day_offset = (d - self._layout.date_range.start).days
+        return day_offset * POINTS_PER_DAY + self._layout.x_offset
 
     def project_time(self, hours: float) -> float:
         """Map an AM time-of-day (fractional hours) to its y position.
